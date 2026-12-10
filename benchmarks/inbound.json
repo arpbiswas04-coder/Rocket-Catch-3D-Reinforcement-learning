@@ -1,0 +1,20 @@
+{
+  "stage": "inbound",
+  "episodes": 30,
+  "seed_start": 130000,
+  "successes": 25,
+  "success_rate": 0.8333333333333334,
+  "mean_return": 109.51143445081655,
+  "reasons": {
+    "caught": 25,
+    "post-contact rise": 2,
+    "hard catch": 1,
+    "booster / structure collision": 1,
+    "re-ascent during approach": 1
+  },
+  "max_reascent_m": 0.24715172957689013,
+  "mean_upward_seconds": 0.053888888888888827,
+  "max_success_reascent_m": 0.049754024326254864,
+  "max_approach_reascent_m": 0.24715172957689013,
+  "max_success_upward_distance_m": 0.049754024326254864
+}

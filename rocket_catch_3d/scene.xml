@@ -1,0 +1,69 @@
+<mujoco model="Single tower catch prototype">
+  <compiler angle="radian"/>
+  <option timestep="0.004166666666666667" gravity="0 0 -9.81" integrator="implicitfast" iterations="60"/>
+  <visual>
+    <global offwidth="1280" offheight="800"/>
+    <headlight diffuse="0.8 0.8 0.8" ambient="0.35 0.35 0.35"/>
+    <rgba haze="0.04 0.07 0.11 1"/>
+  </visual>
+  <default>
+    <geom friction="0.9 0.01 0.001" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+    <joint damping="200" armature="5"/>
+    <default class="visual"><geom contype="0" conaffinity="0" group="1"/></default>
+  </default>
+  <worldbody>
+    <light pos="4 -8 30" dir="-0.2 0.3 -1" directional="true"/>
+    <geom name="ground" type="plane" size="30 30 0.1" rgba="0.10 0.16 0.20 1"/>
+    <geom name="foundation" type="box" pos="-5.1 0 0.3" size="2 2 0.3" rgba="0.28 0.34 0.39 1"/>
+    <body name="tower" pos="-5.1 0 0">
+      <geom name="tower_core" type="box" pos="0 0 12.5" size="0.65 1.4 12.5" rgba="0.18 0.27 0.35 1"/>
+      <geom class="visual" type="box" pos="-0.72 -1.46 12.5" size="0.12 0.12 12.5" rgba="0.55 0.68 0.76 1"/>
+      <geom class="visual" type="box" pos="-0.72 1.46 12.5" size="0.12 0.12 12.5" rgba="0.55 0.68 0.76 1"/>
+      <geom class="visual" type="box" pos="0.72 -1.46 12.5" size="0.12 0.12 12.5" rgba="0.55 0.68 0.76 1"/>
+      <geom class="visual" type="box" pos="0.72 1.46 12.5" size="0.12 0.12 12.5" rgba="0.55 0.68 0.76 1"/>
+      <geom class="visual" type="capsule" fromto="0.75 -1.45 0.8 0.75 1.45 5" size="0.07" rgba="0.5 0.65 0.73 1"/>
+      <geom class="visual" type="capsule" fromto="0.75 1.45 5 0.75 -1.45 9" size="0.07" rgba="0.5 0.65 0.73 1"/>
+      <geom class="visual" type="capsule" fromto="0.75 -1.45 9 0.75 1.45 13" size="0.07" rgba="0.5 0.65 0.73 1"/>
+      <geom class="visual" type="capsule" fromto="0.75 1.45 13 0.75 -1.45 17" size="0.07" rgba="0.5 0.65 0.73 1"/>
+      <geom class="visual" type="capsule" fromto="0.75 -1.45 17 0.75 1.45 21" size="0.07" rgba="0.5 0.65 0.73 1"/>
+      <geom class="visual" type="capsule" fromto="0.75 1.45 21 0.75 -1.45 25" size="0.07" rgba="0.5 0.65 0.73 1"/>
+      <body name="carriage" pos="0.8 0 12">
+        <geom name="carriage_frame" type="box" pos="0 0 0" size="0.38 1.85 0.55" rgba="0.38 0.53 0.63 1"/>
+        <body name="left_arm" pos="0.65 -1.0 0">
+          <joint name="left_hinge" type="hinge" axis="0 0 -1" limited="true" range="0 0.35"/>
+          <geom name="left_rail" type="box" pos="3.0 0 0" size="3.2 0.16 0.18" mass="1200" rgba="0.98 0.62 0.24 1"/>
+          <geom class="visual" type="box" pos="2.8 0 -0.4" size="3.0 0.10 0.10" rgba="0.52 0.35 0.21 1"/>
+          <geom class="visual" type="capsule" fromto="0 0 -0.4 2 0 -0.18" size="0.06" rgba="0.84 0.57 0.28 1"/>
+          <geom class="visual" type="capsule" fromto="2 0 -0.4 4 0 -0.18" size="0.06" rgba="0.84 0.57 0.28 1"/>
+          <geom class="visual" type="capsule" fromto="4 0 -0.4 6 0 -0.18" size="0.06" rgba="0.84 0.57 0.28 1"/>
+        </body>
+        <body name="right_arm" pos="0.65 1.0 0">
+          <joint name="right_hinge" type="hinge" axis="0 0 1" limited="true" range="0 0.35"/>
+          <geom name="right_rail" type="box" pos="3.0 0 0" size="3.2 0.16 0.18" mass="1200" rgba="0.98 0.62 0.24 1"/>
+          <geom class="visual" type="box" pos="2.8 0 -0.4" size="3.0 0.10 0.10" rgba="0.52 0.35 0.21 1"/>
+          <geom class="visual" type="capsule" fromto="0 0 -0.4 2 0 -0.18" size="0.06" rgba="0.84 0.57 0.28 1"/>
+          <geom class="visual" type="capsule" fromto="2 0 -0.4 4 0 -0.18" size="0.06" rgba="0.84 0.57 0.28 1"/>
+          <geom class="visual" type="capsule" fromto="4 0 -0.4 6 0 -0.18" size="0.06" rgba="0.84 0.57 0.28 1"/>
+        </body>
+      </body>
+    </body>
+    <body name="booster" pos="0 0 15.3">
+      <freejoint name="flight"/>
+      <inertial pos="0 0 0" mass="1200" diaginertia="6515 6515 240"/>
+      <geom name="hull" type="cylinder" size="0.62 4" rgba="0.77 0.83 0.86 1"/>
+      <geom name="left_lug" type="capsule" fromto="0 -0.60 2.5 0 -1.5 2.5" size="0.12" rgba="0.22 0.88 0.69 1"/>
+      <geom name="right_lug" type="capsule" fromto="0 0.60 2.5 0 1.5 2.5" size="0.12" rgba="0.22 0.88 0.69 1"/>
+      <geom class="visual" type="cylinder" pos="0 0 3.95" size="0.63 0.08" rgba="0.24 0.33 0.4 1"/>
+      <geom class="visual" type="cylinder" pos="0 0 -3.8" size="0.63 0.12" rgba="0.24 0.33 0.4 1"/>
+      <geom class="visual" type="cylinder" pos="0 0 -1.0" size="0.625 0.025" rgba="0.40 0.51 0.59 1"/>
+      <geom class="visual" type="cylinder" pos="0 0 1.0" size="0.625 0.025" rgba="0.40 0.51 0.59 1"/>
+      <geom class="visual" type="cylinder" pos="0.35 0 -4.12" size="0.18 0.18" rgba="0.15 0.2 0.25 1"/>
+      <geom class="visual" type="cylinder" pos="-0.175 0.303 -4.12" size="0.18 0.18" rgba="0.15 0.2 0.25 1"/>
+      <geom class="visual" type="cylinder" pos="-0.175 -0.303 -4.12" size="0.18 0.18" rgba="0.15 0.2 0.25 1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="left_servo" joint="left_hinge" kp="50000" kv="22000" ctrlrange="0 0.35" forcerange="-80000 80000"/>
+    <position name="right_servo" joint="right_hinge" kp="50000" kv="22000" ctrlrange="0 0.35" forcerange="-80000 80000"/>
+  </actuator>
+</mujoco>

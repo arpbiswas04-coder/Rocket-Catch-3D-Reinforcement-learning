@@ -1,0 +1,29 @@
+{
+  "inbound.zip": {
+    "original": "runs/3d-inbound-ppo-v1/best_model.zip",
+    "stages": [
+      "inbound",
+      "distant"
+    ],
+    "results": {
+      "inbound": "25/30, seeds 130000-130029",
+      "distant": "21/30, seeds 150000-150029"
+    },
+    "training": "demonstration-assisted initialization + PPO; selected at 10000 steps"
+  },
+  "approach.zip": {
+    "original": "runs/3d-approach-ppo-assisted-v1/best_model.zip",
+    "stage": "approach",
+    "result": "95/100 historical fresh starts; older objective permits climb-back"
+  },
+  "recovery.zip": {
+    "original": "runs/3d-recovery-ppo-assisted-v1/best_model.zip",
+    "stage": "recovery",
+    "result": "90/100 historical fresh starts; actor from demonstration warm start"
+  },
+  "short-catch.zip": {
+    "original": "runs/3d-catch-ppo-assisted-v1/final_model.zip",
+    "stage": "catch",
+    "result": "98/100 historical fresh starts"
+  }
+}

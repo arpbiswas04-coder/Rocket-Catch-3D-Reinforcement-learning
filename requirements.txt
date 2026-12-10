@@ -1,0 +1,8 @@
+# Install CPU PyTorch first; see README.md.
+stable-baselines3>=2.7,<3
+gymnasium>=1.2,<2
+mujoco>=3.3,<4
+pygame>=2.6,<3
+numpy>=2,<3
+imageio>=2.37,<3
+imageio-ffmpeg>=0.6,<1

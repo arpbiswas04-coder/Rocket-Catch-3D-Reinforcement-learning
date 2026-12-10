@@ -1,0 +1,19 @@
+{
+  "stage": "distant",
+  "episodes": 30,
+  "seed_start": 150000,
+  "successes": 21,
+  "success_rate": 0.7,
+  "mean_return": 5.962662853315986,
+  "reasons": {
+    "caught": 21,
+    "post-contact rise": 4,
+    "re-ascent during approach": 4,
+    "booster / structure collision": 1
+  },
+  "max_reascent_m": 0.27836034096131357,
+  "mean_upward_seconds": 0.13763888888888873,
+  "max_success_reascent_m": 0.0026328716043906297,
+  "max_approach_reascent_m": 0.27836034096131357,
+  "max_success_upward_distance_m": 0.0019377261361501752
+}

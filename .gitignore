@@ -1,0 +1,45 @@
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local experiments, generated documents and recordings
+runs/
+reports/
+output/
+tmp/
+checkpoints/
+media/recordings/
+docs/
+README.txt
+requirements-lock.txt
+*.log
+
+# Credentials, local configuration and editor state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+.aws/
+.ssh/
+.codex/
+.agents/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep only deliberately selected preview images
+media/previews/*
+!media/previews/3d-polished-tower.png
+!media/previews/3d-polished-close.png

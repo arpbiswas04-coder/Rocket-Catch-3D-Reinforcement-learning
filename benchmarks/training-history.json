@@ -1,0 +1,51 @@
+{
+  "scope": "Recorded 3D experiments; excludes old 2D work, code-check run and evaluation episodes. Includes rejected experiments.",
+  "audit_date": "2026-12-10",
+  "ppo": [
+    {
+      "group": "settling",
+      "completed_episodes": 661,
+      "interaction_steps": 131072
+    },
+    {
+      "group": "descent_and_repair",
+      "completed_episodes": 4809,
+      "interaction_steps": 400384
+    },
+    {
+      "group": "short_catch",
+      "completed_episodes": 86,
+      "interaction_steps": 10000
+    },
+    {
+      "group": "approach",
+      "completed_episodes": 103,
+      "interaction_steps": 30720
+    },
+    {
+      "group": "recovery",
+      "completed_episodes": 50,
+      "interaction_steps": 20480
+    },
+    {
+      "group": "inbound",
+      "completed_episodes": 30,
+      "interaction_steps": 32768
+    }
+  ],
+  "ppo_total_episodes": 5739,
+  "ppo_total_steps": 625424,
+  "demonstration_collection_episodes": 2052,
+  "critic_warmup_episodes": 110,
+  "provenance": "Completed episodes counted from historical monitor CSVs and supervised evaluation records. Interaction steps audited from saved checkpoint counters before redundant experimental weights were removed. Full experiment archives remain local; this repository includes selected summaries.",
+  "retained_actor": {
+    "model": "models/inbound.zip",
+    "initial_demonstration_episodes": 12,
+    "refinement_collection_episodes": 60,
+    "critic_warmup_episodes": 20,
+    "ppo_run_steps": 32768,
+    "ppo_run_completed_episodes": 30,
+    "selected_checkpoint_step": 10000,
+    "later_capture_updates_rejected": true
+  }
+}
